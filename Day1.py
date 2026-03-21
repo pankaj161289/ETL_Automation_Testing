@@ -1,3 +1,6 @@
+# Date: 21st December, 2025
+# Topic: Introduction to Python programming language
+
 # There are 3 ways of writing the code as below -
 
 # 1) Procedural way 
