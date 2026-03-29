@@ -1,0 +1,66 @@
+--- Step 1 — Create Sample Table
+DROP TABLE FEED_GROUP_SCHEDULE;
+
+CREATE TABLE FEED_GROUP_SCHEDULE
+(
+    ID NUMBER,
+    FEED_LOAD_DATE DATE,
+    BD_DAYS VARCHAR2(10)
+);
+
+
+--- Step 2 — Insert Sample Test Data (Feb month with weekends)
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (1, DATE '2026-02-02', NULL); -- Mon
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (2, DATE '2026-02-03', NULL); -- Tue
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (3, DATE '2026-02-04', NULL); -- Wed
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (4, DATE '2026-02-05', NULL); -- Thu
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (5, DATE '2026-02-06', NULL); -- Fri
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (6, DATE '2026-02-07', NULL); -- Sat
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (7, DATE '2026-02-08', NULL); -- Sun
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (8, DATE '2026-02-09', NULL); -- Mon
+INSERT INTO FEED_GROUP_SCHEDULE VALUES (9, DATE '2026-02-10', NULL); -- Tue
+
+COMMIT;
+
+
+--- Before Update
+SELECT ID, FEED_LOAD_DATE, BD_DAYS
+FROM FEED_GROUP_SCHEDULE
+ORDER BY FEED_LOAD_DATE;
+
+--- Step 3 — Run Business Day Update Query
+MERGE INTO FEED_GROUP_SCHEDULE tgt
+USING (
+    SELECT  ROWID rid,
+            CASE
+                WHEN TO_CHAR(FEED_LOAD_DATE,'DY','NLS_DATE_LANGUAGE=ENGLISH')
+                     IN ('SAT','SUN')
+                THEN NULL
+                ELSE 'BD_' ||
+                     SUM(1) OVER (
+                         PARTITION BY TRUNC(FEED_LOAD_DATE,'MM')
+                         ORDER BY FEED_LOAD_DATE
+                     )
+            END AS bd_value
+    FROM FEED_GROUP_SCHEDULE
+    WHERE TO_CHAR(SYSDATE,'DY','NLS_DATE_LANGUAGE=ENGLISH')
+          NOT IN ('SAT','SUN')
+) src
+ON (tgt.ROWID = src.rid)
+WHEN MATCHED THEN
+UPDATE SET tgt.BD_DAYS = src.bd_value;
+
+COMMIT;
+
+
+-------------------------------------------------------
+Note: If you only want to update today's loaded rows
+WHERE TRUNC(FEED_LOAD_DATE) = TRUNC(SYSDATE)
+
+
+
+--- Final Output (Expected Result)
+SELECT ID, FEED_LOAD_DATE, BD_DAYS
+FROM FEED_GROUP_SCHEDULE
+ORDER BY FEED_LOAD_DATE;
+
