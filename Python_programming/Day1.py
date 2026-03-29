@@ -1,10 +1,10 @@
-# Date: 21st December, 2025
-# Topic: Introduction to Python programming language
+# Date: 21st December, 2025 (Day-1)
+# Topic: Introduction to Python programming language 
 
 # There are 3 ways of writing the code as below -
 
 # 1) Procedural way 
-print("Pankaj Tripathi")
+print("Welcome to the world of Python programming!")
 name = "Test User"
 print(name)
 print("--------------------------")
@@ -14,7 +14,7 @@ y=4;
 sum=x+y
 print(sum)
 
-print("--------------------------")
+print("*** Next concepts ***")
 # 2) Functional way
 def welcome():
     print("Welcome to the world of Python programming!")
@@ -28,7 +28,7 @@ def welcome():
 
 welcome()
 
-print("--------------------------")
+print("*** Next concepts ***")
 # 3) Object oriented way -
 class DemoClass():
     def login(self):
@@ -44,7 +44,7 @@ obj.login()
 obj.signoff()
 
 
-print("--------------------------")
+print("*** Next concepts ***")
 ## Control and looping statements
 
 # If statement
@@ -93,7 +93,7 @@ while count <= 50:
 num = 1
 while num <= 10:
     print(num)
-    num +=1
+    num += 1
 
 # print numbers from 10 to 1 using while loop
 num = 10
