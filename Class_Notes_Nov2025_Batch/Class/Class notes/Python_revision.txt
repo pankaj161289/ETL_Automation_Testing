@@ -1,0 +1,356 @@
+Date: 21st Dec, 2025 (Day-1)
+
+Topic: Python
+
+Python : 
+- Python is a high level interpretated language.
+- First released in 1991 by Guido Van Rossum.
+- Most popular programming language.
+- Platform Independent.
+
+Python's source code ---> in .py file
+
+Source code(in .py file) > (Compiler) > Byte Code(.pyc code) > {Python Virtual Machine(PVM)/Interpreter} > Machine Code --> CPU > Output
+
+
+Python ---> Pycharm
+
+Java ---> Intellij Idea
+
+how to check python version : python --version ---> 3.10.1
+
+- It supports 3 programming paradigm(style)
+1) Procedural programming
+2) Functional programming
+3) Object oriented programming
+
+
+- Variable name declaration : 
+1) Camel case, e.g. myFirstName = "Pankaj"
+2) Pascal case e.g. MyFirstName = "Pankaj" & 
+3) Snake case e.g. my_first_name = "Pankaj"
+
+
+- Type casting
+String > Integer > Float (lower to higher side)
+
+- Control / Looping Statements
+
+---------------------------------------------------------------------------------
+Date: 27th Dec, 2025 (Day-2)
+
+Topic: Python 
+
+1) List
+2) Tuple
+3) Set
+4) Dictionary
+
+
+4 key Data Types - 
+1) List ---> Sequence datatype
+with the help of index, we can access the list
+A list is an ordered collection that can be changed. i.e. Mutable
+it allows dynamic re-sizing
+list is bit slower compared to Tuple
+
+List = [1,2,3,4,5]
+list1 = ["Pankaj","Vishal", "Tushar"]
+
+2) Tuple ---> Sequence datatype
+A Tuple is an ordered collection that can not be changed. i.e. Immutable
+Does not allow dynamic re-sizing
+for higher level of performance
+
+Tuple = (1,2,3,4,5)
+Tuple1 = ("Pankaj","Vishal", "Tushar")
+
+3) Set ---> Sequence datatype
+A set is an unordered collection of unique items/elements.
+Mutuable
+
+Set1 = {"Pankaj","Vishal", "Tushar"}
+
+
+4) Dictionary ---> Mapping datatype
+# It is unordered, mutuable and indexed collection of key-value pairs
+--------------------------------------------------------------------------------------
+Date: 28th Dec, 2025 (Day-3)
+
+Topic: Python 
+
+Sting: 
+- Characters of symbols
+- Arrays of bytes representing unicode characters
+
+ASCII : American Standard Code for Information Interchange
+It is a character encoding standard that represents text in computers, telecommunications equipment, and other devices using numeric codes. 
+It defines 128 characters (0-127), including 95 printable characters (A-Z, a-z, 0-9, punctuation) and 33 non-printing control codes.
+
+String Slicing:
+It is a powerful and versatile way to extract substring from string.
+
+- Time & Space complexity in Youtube channel
+-------------------------------------------------------------------------------------------
+Date: 10th Jan, 2026 (Day-4)
+
+Topic: Pandas 
+
+*** Command to install jupyter ---> IDE like Visual Studio Code,Pycharm
+- pip install jupyter
+- jupyter notebook
+
+*** Command to install pandas
+- pip install pandas
+
+Note : Keep 2 instances open for 'Windows Powershell' 
+1) for jupyter notebook
+2) for pandas
+
+Pandas : 
+- External library (Open source)
+- Data Manipulation & Analysis library
+- Pandas provides 2 types of data structures 
+a) DataFrame (Table like structure), 
+b) Series (Single column in DF)
+
+- .csv file is a comma separator file by default
+
+Pandas_Day1.ipynb
+-------------------------------------------------------------------------------------------
+Date: 11th Jan, 2026 (Day-5)
+
+Topic: Pandas 
+
+Filter
+Sorting
+Grouping
+Merge
+
+
+Pandas_Day2.ipynb
+-------------------------------------------------------------------------------------------
+Date: 17th Jan, 2026 (Day-6)
+
+Topic: Pandas 
+
+Concatination
+a) Vertical
+b) Horizontal
+
+Pandas_Day3.ipynb
+
+Go to the below path > Right click > 'Open in Terminal'
+Path : C:\Users\pankaj.b.tripathi\OneDrive - Accenture\Pankaj Backup\2026 - FY 26 (Sept 2025 onwards)\ETL Automation Testing\Misc
+
+1) pip install pandas pyarrow
+2) pip install pandas fastparquet
+3) pip install openpyxl
+4) pip install pymysql
+5) pip install sqlalchemy
+6) pip install cx_Oracle ---> If it is not working then install below
+pip install oracledb
+
+
+- convert .csv to .parquet file
+df_emp.to_parquet("emp.parquet",engine="pyarrow")
+
+df = pd.read_parquet("emp.parquet")
+
+- Read Excel Data
+pd.read_excel("emp_details.xlsx")
+pd.read_excel("emp_details.xlsx",sheet_name = 'Sheet2') ---> Read the Excel sheet > Sheet2
+
+
+official website of pandas
+https://pandas.pydata.org/docs
+
+
+--------------------------------------------------------------------------------------
+Date : 17th Jan, 2026
+
+Topic : Pandas continuation..
+
+
+
+pd.concat([df_emp,df_sal],axis=0) ---> concatenate along rows
+
+pd.concat([df_emp,df_sal],axis=1) ---> concatenate along columns
+
+
+
+
+pip install pandas pyarrow
+pip install pandas fastparquet
+pip install openpyxl
+pip install pymysql
+pip install sqlalchemy
+pip install cx_Oracle OR pip install oracledb
+
+
+#save the employee data in .parquet file -
+df_emp.to_parquet("emp.parquet",engine=pyarrow)
+df = pd.read_parquet("emp.parquet")
+
+#Read excel data
+pd.read_excel("employees_excel_data.xlsx",sheet_name='sheet2')
+
+
+
+pandas website : https://pandas.pydata.org/docs/
+
+## Database Connectivity
+pd.read_sql("query","connection_info")
+
+- Connection to MySQL
+- Connection to Oracle 
+
+
+## Read the data from mysql table and write it to oracle table
+
+Step-1: Read the data from mysql table
+df = pd.read_sql(query_mysql, mysql_engine)
+
+Step-2: write the data to oracle table
+df.to_sql("customee_info",oracle_engine,index=False)
+
+Note: If cx_oracle is not working (i.e. import cx_Oracle)
+import oracledb
+
+Scenario#1 : Source is in mysql database and Target is in Oracle database, Do the data comparison
+
+df_source = pd.read_sql (query_source,engine_source)
+
+df_target = pd.read_sql (query_target,engine_target)
+
+df_source.equals(df_target) ---> True
+
+-- Way#1
+if df_source.equals(df_target) == False
+	print("Data mismatch between source and target")
+else:
+	print("Datch match")
+	
+-- Way#2
+assert df_source.equals(df_target),"Data Mismatch"
+	
+
+Scenario#2 : Source is in .csv and Target is in mysql database
+
+------
+test_DataComparison.py
+
+pytest .\test_DataComparison.py -vs
+----------------------------------------------------------
+Date: 18th Jan,2026
+
+## Version Control System(VCS)
+
+
+git Distributed Version Control System (VCS)
+
+pwd
+
+git init
+
+ls -la
+cd .git/
+
+git status
+
+
+
+
+working area > staging > local repository > remote repository  
+
+working area : It has untraced files.
+git add : files will move from working are ---> staging
+git commit -m "Pandas files are ready" : staging ---> local repository
+git push : local repository ---> remote repository
+
+git status : after every action we perform, it shows the current status of the files
+
+git remote add origin https://github.com/etlqalabs/Nov2025.git ---> it will create a connection betwwn LR to RR
+
+git push origin master ---> files/folders will move from LR to RR
+
+
+--- remove the folder
+rm -rf .git/
+
+--- how many branches under the repository
+git branch -a
+git branch
+
+--- how to create a branch
+git branch feature1
+
+--- how to move to feature1 branch
+git checkout feature1
+
+---
+git status
+
+--- 
+create a sample file emp2.csv
+
+git add csv2.csv ; git commit -m ""
+
+
+git push origin feature1
+
+
+---- create and switch to the branch
+git checkout -b feature2
+
+
+--- how to go to the specific commit
+git commit <commit#>
+
+
+
+git branch -a ---> all the braches
+
+git branch -r  ---> remote branches
+
+--- how to merge the branches
+go to the specific branch 
+git checkout feature2
+
+git merge feature3
+
+--- how to take a pull
+git pull origin master
+
+
+
+
+40362719242 ---> Adi Aventura // 1470967
+
+44315854416 ---> Krishiv Vista // 2965719
+
+navin.kumar.pal@accenture.com
+
+
+--------------------------------------------------
+Date : 8th Feb,2026
+
+Pyspark_Day2.ipynb
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
